@@ -1,77 +1,77 @@
-# 粒子滤波定位控制器
+# Particle Filter Localization Controller
 
-基于蒙特卡洛方法的粒子滤波定位系统，实现机器人在已知地图中的精确位置估计。
+Monte Carlo method-based particle filter localization system for precise robot position estimation in known maps.
 
-## 核心算法
+## Core Algorithms
 
-### 粒子滤波框架
-- **100粒子系统**: 多假设追踪提高定位精度
-- **经典三步骤**: 预测、更新、重采样
-- **传感器融合**: LiDAR观测与运动模型结合
-- **实时估计**: 每时间步更新位置估计
+### Particle Filter Framework
+- **100-particle System**: Multi-hypothesis tracking improves localization accuracy
+- **Classic Three Steps**: Prediction, update, resampling
+- **Sensor Fusion**: LiDAR observations combined with motion models
+- **Real-time Estimation**: Position estimates updated every time step
 
-### 算法特性
-- **自适应权重**: 基于传感器似然度的粒子权重更新
-- **重采样策略**: 低方差重采样避免粒子退化
-- **噪声模型**: 运动和观测噪声建模提高鲁棒性
-- **收敛检测**: 粒子聚集度评估定位置信度
+### Algorithm Features
+- **Adaptive Weights**: Particle weight updates based on sensor likelihood
+- **Resampling Strategy**: Low-variance resampling prevents particle degeneracy
+- **Noise Models**: Motion and observation noise modeling improves robustness
+- **Convergence Detection**: Particle clustering evaluates localization confidence
 
-## 技术实现
+## Technical Implementation
 
-### 粒子滤波核心算法
+### Particle Filter Core Algorithm
 ```python
 def particle_filter_step():
-    """粒子滤波主循环"""
-    # 1. 预测步骤 - 运动模型
+    """Particle filter main loop"""
+    # 1. Prediction step - motion model
     for particle in particles:
         particle.predict(motion_command, motion_noise)
     
-    # 2. 更新步骤 - 观测模型  
+    # 2. Update step - observation model  
     for particle in particles:
         particle.weight = compute_likelihood(sensor_data, map_data)
     
-    # 3. 重采样步骤
+    # 3. Resampling step
     particles = resample_particles(particles, weights)
     
-    # 4. 位置估计
+    # 4. Position estimation
     return weighted_average_pose(particles)
 ```
 
-### 传感器观测模型
+### Sensor Observation Model
 ```python
 def compute_likelihood(sensor_reading, expected_reading):
-    """计算传感器观测似然度"""
-    # 高斯噪声模型
-    sigma = 0.1  # 传感器噪声标准差
+    """Compute sensor observation likelihood"""
+    # Gaussian noise model
+    sigma = 0.1  # Sensor noise standard deviation
     diff = abs(sensor_reading - expected_reading)
     return exp(-0.5 * (diff/sigma)**2)
 ```
 
-## 传感器配置
+## Sensor Configuration
 
-### 激光雷达阵列
-- **4方向传感器**: 前、左、右、后激光雷达
-- **有效范围**: 0.1-5.0米精确测距
-- **观测频率**: 每控制周期实时更新
-- **噪声特性**: 高斯分布，标准差0.1米
+### LiDAR Array
+- **4-directional Sensors**: Front, left, right, back LiDAR
+- **Effective Range**: 0.1-5.0 meter precise ranging
+- **Observation Frequency**: Real-time updates every control cycle
+- **Noise Characteristics**: Gaussian distribution, 0.1-meter standard deviation
 
-### 运动传感器
-- **差分驱动**: 左右轮速度编码器
-- **运动模型**: 基于运动学的状态预测
-- **噪声建模**: 运动过程中的累积误差处理
+### Motion Sensors
+- **Differential Drive**: Left and right wheel speed encoders
+- **Motion Model**: Kinematics-based state prediction
+- **Noise Modeling**: Cumulative error handling during motion
 
-## 地图数据接口
+## Map Data Interface
 
-### 输入格式要求
-- **文件名**: `simple_map_data.txt`（建图阶段输出）
-- **CSV格式**: X,Y,Value三列数据
-- **坐标系**: 与建图阶段一致的全局坐标系
-- **编码标准**: 1(自由空间)，2(障碍物)
+### Input Format Requirements
+- **Filename**: `simple_map_data.txt` (mapping phase output)
+- **CSV Format**: X,Y,Value three-column data
+- **Coordinate System**: Global coordinate system consistent with mapping phase
+- **Encoding Standard**: 1(free space), 2(obstacles)
 
-### 地图数据处理
+### Map Data Processing
 ```python
 def load_map_data(filename):
-    """加载并处理地图数据"""
+    """Load and process map data"""
     map_points = {}
     with open(filename, 'r') as f:
         for line in f:
@@ -81,20 +81,20 @@ def load_map_data(filename):
     return map_points
 ```
 
-## 控制接口
+## Control Interface
 
-### 运动控制
-| 按键 | 功能 | 运动参数 |
+### Motion Control
+| Key | Function | Motion Parameter |
 |------|------|----------|
-| **W** | 前进 | 线速度: 2.0 m/s |
-| **S** | 后退 | 线速度: -2.0 m/s |
-| **A** | 左转 | 角速度: 2.0 rad/s |
-| **D** | 右转 | 角速度: -2.0 rad/s |
-| **空格** | 停止 | 零速度 |
-| **Q** | 保存退出 | - |
+| **W** | Forward | Linear velocity: 2.0 m/s |
+| **S** | Backward | Linear velocity: -2.0 m/s |
+| **A** | Turn Left | Angular velocity: 2.0 rad/s |
+| **D** | Turn Right | Angular velocity: -2.0 rad/s |
+| **Space** | Stop | Zero velocity |
+| **Q** | Save and Exit | - |
 
-### 状态监控
-实时控制台输出：
+### Status Monitoring
+Real-time console output:
 ```
 Step: 145 | Position: (-1.25, 2.34) | Angle: 1.57 rad
 Sensors: F:2.34 L:1.56 R:0.87 B:3.21
@@ -102,178 +102,178 @@ Particle Spread: 0.12 | Confidence: 0.89
 Command: FORWARD | Linear: 2.0 | Angular: 0.0
 ```
 
-## 性能评估
+## Performance Evaluation
 
-### 定位精度
-- **初始收敛**: 通常10-20步后开始收敛
-- **稳态精度**: 平均定位误差0.1-0.5米
-- **角度精度**: 方向角误差通常小于0.1弧度
-- **置信评估**: 粒子分布方差指示定位置信度
+### Localization Accuracy
+- **Initial Convergence**: Usually begins converging after 10-20 steps
+- **Steady-state Accuracy**: Average localization error 0.1-0.5 meters
+- **Angular Accuracy**: Orientation error usually less than 0.1 radians
+- **Confidence Assessment**: Particle distribution variance indicates localization confidence
 
-### 算法性能
-- **计算复杂度**: O(N)，N为粒子数量
-- **内存占用**: 线性关联粒子数量
-- **实时性**: 满足控制周期要求
-- **收敛速度**: 几何级收敛到真实位置
+### Algorithm Performance
+- **Computational Complexity**: O(N), where N is particle count
+- **Memory Usage**: Linear correlation with particle count
+- **Real-time Performance**: Meets control cycle requirements
+- **Convergence Speed**: Geometric convergence to true position
 
-## 输出格式
+## Output Format
 
-### 定位结果文件 (`localization_results.txt`)
+### Localization Results File (`localization_results.txt`)
 ```csv
 # Step,X,Y,Theta,Confidence,SensorF,SensorL,SensorR,SensorB
 1,-0.05,0.02,0.01,0.234,2.71,2.96,3.00,3.29
 2,-0.03,0.05,0.02,0.267,2.68,2.93,2.97,3.26
 ```
 
-### 数据字段说明
-- **Step**: 时间步计数
-- **X,Y**: 估计的机器人位置坐标
-- **Theta**: 估计的机器人方向角
-- **Confidence**: 定位置信度（0-1）
-- **SensorF/L/R/B**: 四方向传感器读数
+### Data Field Description
+- **Step**: Time step count
+- **X,Y**: Estimated robot position coordinates
+- **Theta**: Estimated robot orientation angle
+- **Confidence**: Localization confidence (0-1)
+- **SensorF/L/R/B**: Four-directional sensor readings
 
-## 可视化分析
+## Visualization Analysis
 
-### 轨迹可视化工具
+### Trajectory Visualization Tool
 ```python
-# 运行结果分析
+# Run result analysis
 python visualize_results.py
 ```
 
-### 生成内容
-- **轨迹图**: 机器人运动轨迹可视化
-- **误差分析**: 定位误差统计和分布
-- **传感器数据**: 传感器读数时间序列
-- **收敛分析**: 粒子滤波收敛过程
+### Generated Content
+- **Trajectory Plot**: Robot motion trajectory visualization
+- **Error Analysis**: Localization error statistics and distribution
+- **Sensor Data**: Sensor reading time series
+- **Convergence Analysis**: Particle filter convergence process
 
-## 使用流程
+## Usage Workflow
 
-### 1. 环境准备
+### 1. Environment Setup
 ```bash
-# 确保已完成建图阶段，生成simple_map_data.txt
-# 在Webots中设置localization_controller为控制器
+# Ensure mapping phase completed, simple_map_data.txt generated
+# Set localization_controller as controller in Webots
 ```
 
-### 2. 启动定位
+### 2. Start Localization
 ```bash
-# 运行Webots仿真
-# 控制台显示粒子滤波初始化信息
+# Run Webots simulation
+# Console displays particle filter initialization information
 ```
 
-### 3. 控制测试
+### 3. Control Testing
 ```bash
-# 使用WASD键控制机器人移动
-# 观察定位精度随运动变化
-# 验证算法收敛性能
+# Use WASD keys to control robot movement
+# Observe localization accuracy changes with motion
+# Verify algorithm convergence performance
 ```
 
-### 4. 结果分析
+### 4. Result Analysis
 ```bash
-# 按Q键保存定位数据
-# 运行visualize_results.py分析结果
+# Press Q key to save localization data
+# Run visualize_results.py to analyze results
 ```
 
-## 高级功能
+## Advanced Features
 
-### 自适应粒子数
+### Adaptive Particle Count
 ```python
 def adaptive_particle_count(confidence):
-    """根据定位置信度调整粒子数量"""
+    """Adjust particle count based on localization confidence"""
     if confidence > 0.8:
-        return 50   # 高置信度减少粒子
+        return 50   # High confidence reduces particles
     elif confidence > 0.5:
-        return 100  # 中等置信度标准粒子
+        return 100  # Medium confidence standard particles
     else:
-        return 200  # 低置信度增加粒子
+        return 200  # Low confidence increases particles
 ```
 
-### 退化检测与处理
+### Degeneracy Detection and Handling
 ```python
 def effective_particle_number(weights):
-    """计算有效粒子数"""
+    """Calculate effective particle number"""
     return 1.0 / sum(w*w for w in weights)
 
 def need_resample(effective_n, total_n):
-    """判断是否需要重采样"""
+    """Determine if resampling is needed"""
     return effective_n < total_n / 2
 ```
 
-## 参数调优
+## Parameter Tuning
 
-### 核心参数
+### Core Parameters
 ```python
-# 粒子滤波参数
-NUM_PARTICLES = 100        # 粒子数量
-MOTION_NOISE_TRANS = 0.1   # 平移噪声标准差
-MOTION_NOISE_ROT = 0.05    # 旋转噪声标准差
-SENSOR_NOISE = 0.1         # 传感器噪声标准差
+# Particle filter parameters
+NUM_PARTICLES = 100        # Particle count
+MOTION_NOISE_TRANS = 0.1   # Translation noise standard deviation
+MOTION_NOISE_ROT = 0.05    # Rotation noise standard deviation
+SENSOR_NOISE = 0.1         # Sensor noise standard deviation
 
-# 重采样阈值
-RESAMPLE_THRESHOLD = 0.5   # 有效粒子比例阈值
+# Resampling threshold
+RESAMPLE_THRESHOLD = 0.5   # Effective particle ratio threshold
 ```
 
-### 环境适应性调优
-- **开阔环境**: 减少粒子数，降低计算负担
-- **复杂环境**: 增加粒子数，提高定位精度
-- **高动态**: 增大运动噪声，适应快速运动
-- **高精度需求**: 减小传感器噪声，提高观测权重
+### Environmental Adaptability Tuning
+- **Open Environment**: Reduce particle count, lower computational burden
+- **Complex Environment**: Increase particle count, improve localization accuracy
+- **High Dynamics**: Increase motion noise, adapt to rapid movement
+- **High Precision Requirements**: Reduce sensor noise, increase observation weight
 
-## 故障诊断
+## Troubleshooting
 
-### 常见问题
-- **定位发散**: 检查地图数据质量和传感器校准
-- **收敛缓慢**: 增加粒子数量或调整噪声参数
-- **精度不足**: 验证传感器精度和地图分辨率
-- **文件错误**: 确认地图文件格式和路径正确
+### Common Issues
+- **Localization Divergence**: Check map data quality and sensor calibration
+- **Slow Convergence**: Increase particle count or adjust noise parameters
+- **Insufficient Accuracy**: Verify sensor precision and map resolution
+- **File Errors**: Confirm map file format and path correctness
 
-### 调试工具
+### Debug Tools
 ```python
-# 启用详细调试信息
-DEBUG_PARTICLES = True     # 显示粒子状态
-DEBUG_WEIGHTS = True       # 显示权重分布
-DEBUG_RESAMPLING = True    # 显示重采样过程
-VERBOSE_OUTPUT = True      # 详细控制台输出
+# Enable detailed debug information
+DEBUG_PARTICLES = True     # Display particle status
+DEBUG_WEIGHTS = True       # Display weight distribution
+DEBUG_RESAMPLING = True    # Display resampling process
+VERBOSE_OUTPUT = True      # Detailed console output
 ```
 
-## 依赖关系
+## Dependencies
 
-### 前置条件
-必须先完成建图阶段，生成以下文件：
+### Prerequisites
+Must complete mapping phase first, generating following files:
 - `../mapping_controller/simple_map_data.txt`
-- 或 `../mapping_controller_auto/simple_map_data.txt`
+- or `../mapping_controller_auto/simple_map_data.txt`
 
-### 文件检测
-系统自动检测可用地图文件：
-1. 优先加载手动建图数据
-2. 如不存在，加载自动建图数据
-3. 如都不存在，使用备用简化地图
+### File Detection
+System automatically detects available map files:
+1. Priority loading of manual mapping data
+2. If not available, load autonomous mapping data
+3. If neither available, use backup simplified map
 
-## 算法扩展
+## Algorithm Extensions
 
-### 高级滤波器
-- **卡尔曼滤波**: 线性高斯系统的最优估计
-- **扩展卡尔曼滤波**: 非线性系统的近似最优估计
-- **无迹卡尔曼滤波**: 非线性系统的高精度估计
-- **FastSLAM**: 同时定位与建图
+### Advanced Filters
+- **Kalman Filter**: Optimal estimation for linear Gaussian systems
+- **Extended Kalman Filter**: Approximate optimal estimation for nonlinear systems
+- **Unscented Kalman Filter**: High-precision estimation for nonlinear systems
+- **FastSLAM**: Simultaneous localization and mapping
 
-### 传感器扩展
-- **视觉传感器**: 相机数据融合
-- **IMU集成**: 惯性测量单元数据
-- **GPS辅助**: 全局定位系统校正
-- **多传感器融合**: 异构传感器数据融合
+### Sensor Extensions
+- **Visual Sensors**: Camera data fusion
+- **IMU Integration**: Inertial measurement unit data
+- **GPS Assistance**: Global positioning system correction
+- **Multi-sensor Fusion**: Heterogeneous sensor data fusion
 
-## 理论基础
+## Theoretical Foundation
 
-### 贝叶斯滤波
-粒子滤波是贝叶斯滤波的非参数实现：
+### Bayesian Filtering
+Particle filtering is a non-parametric implementation of Bayesian filtering:
 ```
 P(x_t|z_1:t) ∝ P(z_t|x_t) * ∫ P(x_t|x_{t-1}) * P(x_{t-1}|z_1:{t-1}) dx_{t-1}
 ```
 
-### 蒙特卡洛方法
-使用样本近似概率分布：
+### Monte Carlo Method
+Using samples to approximate probability distributions:
 ```
 P(x_t|z_1:t) ≈ Σ w_t^i * δ(x_t - x_t^i)
 ```
 
-本定位系统展示了现代概率机器人学的核心技术，为自主机器人提供可靠的位置估计能力。
+This localization system demonstrates core technologies of modern probabilistic robotics, providing reliable position estimation capabilities for autonomous robots.

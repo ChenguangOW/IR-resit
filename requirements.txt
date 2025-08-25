@@ -1,0 +1,28 @@
+Webots
+
+We will use the Webots simulator for this assignment. If you are not familiar with it already. have a look at the tutorials:
+
+https://cyberbotics.com/doc/guide/tutorialsLinks to an external site.
+
+In Webots, open the "turtlebot3_burger.wbt" world. You can find it under File > Open Sample world > robots > robots > turtlebot > turtlebot3_burger.wbt. This will load the environment with the Turtlebot robot that you have to use for this assignment.
+
+You will have to program two controllers for this assignment. Webots supports programming in C/C++, Java, Python or MATLAB. There is no language constraint, choose what you are most comfortable with.
+
+Your submission will consist of a max 2 page report and your code. You will be penalised if you go the 2 page limit. I will be running your code, so make sure that everything required is included.
+
+Task 1 - Mapping (20 points)
+
+First, you need to create a map of the environment. 
+To do so, you can either teleoperate the robot around the map or let the robot explore autonomously, your choice! You can use the mapping algorithm of your choice, but make sure to justify that choice in the report submission.
+
+Task 2 depends on task 1, so you cannot skip this.
+
+Make sure to put a picture of your map in your report and to include your map file in your code submission.
+
+Task 2 - Monte Carlo algorithm / Particle filter (80 points)
+
+Now, that you have a map, we want to localise the robot and do so, we use Monte Carlo algorithm / Particle filter localisation. 
+
+ 
+
+In the report, explain how you approached implementing the algorithm, which sensor data you used. You are also expected to present results of your implementation, what works and what doesn't and highlight limitations of your implementation.

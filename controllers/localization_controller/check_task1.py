@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-Task 1完成状态检查器
-运行此脚本验证Task 1是否已正确完成
+Task 1 Completion Status Checker
+Run this script to verify if Task 1 has been completed correctly
 """
 
 import os
 
 def check_task1_completion():
-    """检查Task 1是否完成"""
-    print("=== Task 1 完成状态检查 ===\n")
+    """Check if Task 1 is completed"""
+    print("=== Task 1 Completion Status Check ===\n")
     
-    # 检查必需文件
+    # Check required files
     required_files = [
         "../mapping_controller/simple_map_data.txt",
         "../mapping_controller/map_image.ppm",
@@ -22,12 +22,12 @@ def check_task1_completion():
     for file_path in required_files:
         if os.path.exists(file_path):
             file_size = os.path.getsize(file_path)
-            print(f" {file_path} - 存在 ({file_size} 字节)")
+            print(f" {file_path} - exists ({file_size} bytes)")
         else:
-            print(f" {file_path} - 缺失")
+            print(f" {file_path} - missing")
             all_good = False
     
-    # 检查数据文件内容
+    # Check data file contents
     map_data_path = "../mapping_controller/simple_map_data.txt"
     if os.path.exists(map_data_path):
         try:
@@ -35,30 +35,30 @@ def check_task1_completion():
                 lines = f.readlines()
                 data_lines = [line for line in lines if ',' in line and not line.startswith('=')]
                 
-                if len(data_lines) > 50:  # 至少50个数据点
-                    print(f" 地图数据质量检查 - 包含 {len(data_lines)} 个扫描点")
+                if len(data_lines) > 50:  # At least 50 data points
+                    print(f" Map data quality check - contains {len(data_lines)} scan points")
                 else:
-                    print(f"  地图数据可能不足 - 只有 {len(data_lines)} 个扫描点")
-                    print("   建议：重新运行mapping_controller，收集更多数据")
+                    print(f"  Map data may be insufficient - only {len(data_lines)} scan points")
+                    print("   Suggestion: Re-run mapping_controller, collect more data")
                     
         except Exception as e:
-            print(f" 读取地图数据失败: {e}")
+            print(f" Failed to read map data: {e}")
             all_good = False
     
     print("\n" + "="*50)
     
     if all_good:
-        print(" Task 1 已正确完成！可以运行 Task 2")
-        print("\n下一步:")
-        print("1. 在Webots中设置控制器为 localization_controller.py")
-        print("2. 运行仿真开始粒子滤波定位")
+        print(" Task 1 completed correctly! Can run Task 2")
+        print("\nNext steps:")
+        print("1. Set controller to localization_controller.py in Webots")
+        print("2. Run simulation to start particle filter localization")
     else:
-        print(" Task 1 未完成或存在问题")
-        print("\n请执行以下步骤:")
-        print("1. 在Webots中设置控制器为 mapping_controller.py")
-        print("2. 使用WASD控制机器人探索环境")
-        print("3. 按Q保存地图数据")
-        print("4. 重新运行此检查脚本")
+        print(" Task 1 incomplete or has issues")
+        print("\nPlease follow these steps:")
+        print("1. Set controller to mapping_controller.py in Webots")
+        print("2. Use WASD to control robot and explore environment")
+        print("3. Press Q to save map data")
+        print("4. Re-run this check script")
     
     return all_good
 

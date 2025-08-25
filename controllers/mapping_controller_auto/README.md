@@ -1,165 +1,165 @@
-# 自动建图控制器
+# Autonomous Mapping Controller
 
-基于智能探索算法的自动建图系统，实现无人干预的环境探索和地图构建。
+Intelligent exploration algorithm-based autonomous mapping system for unattended environment exploration and map construction.
 
-## 核心特性
+## Core Features
 
-### 智能探索算法
-- **自动导航**: 基于传感器反馈的智能路径规划
-- **避障策略**: 多级避障机制，包含困境脱困算法
-- **覆盖优化**: 最大化环境探索覆盖率
-- **手动接管**: 支持实时切换手动/自动模式
+### Intelligent Exploration Algorithm
+- **Autonomous Navigation**: Intelligent path planning based on sensor feedback
+- **Obstacle Avoidance Strategy**: Multi-level obstacle avoidance mechanisms including escape algorithms
+- **Coverage Optimization**: Maximizes environmental exploration coverage
+- **Manual Override**: Supports real-time switching between manual/auto modes
 
-### 高级功能
-- **极限探索**: 超低阈值设计，穿越狭窄通道
-- **脱困机制**: 5级脱困策略，应对复杂困境
-- **兼容输出**: 完全兼容手动建图的数据格式
-- **实时监控**: 详细的算法状态和传感器监控
+### Advanced Features
+- **Extreme Exploration**: Ultra-low threshold design for navigating narrow passages
+- **Escape Mechanisms**: 5-level escape strategies for complex situations
+- **Compatible Output**: Fully compatible with manual mapping data formats
+- **Real-time Monitoring**: Detailed algorithm status and sensor monitoring
 
-## 探索算法架构
+## Exploration Algorithm Architecture
 
-### 主探索策略
+### Main Exploration Strategy
 ```python
 def simple_exploration_algorithm():
-    """核心探索算法"""
-    if front_clear(threshold=0.1):  # 极限前进阈值
+    """Core exploration algorithm"""
+    if front_clear(threshold=0.1):  # Extreme forward threshold
         move_forward()
     elif left_clear() or right_clear():
         turn_to_clear_direction()
     else:
-        execute_escape_sequence()  # 启动脱困机制
+        execute_escape_sequence()  # Activate escape mechanism
 ```
 
-### 多级脱困机制
+### Multi-level Escape Mechanism
 ```python
 class EscapeSequence:
     LEVELS = [
-        (5, 1.0),    # 5步, 普通速度
-        (15, 2.0),   # 15步, 中等速度
-        (25, 3.0),   # 25步, 高速
-        (50, 4.0),   # 50步, 极高速
-        (∞, 5.0)     # 无限步, 最高速
+        (5, 1.0),    # 5 steps, normal speed
+        (15, 2.0),   # 15 steps, medium speed
+        (25, 3.0),   # 25 steps, high speed
+        (50, 4.0),   # 50 steps, very high speed
+        (∞, 5.0)     # Infinite steps, maximum speed
     ]
 ```
 
-### 避障参数配置
-- **前进阈值**: 0.1米（极限穿越）
-- **安全距离**: 0.05米（最小安全间隙）
-- **转向阈值**: 0.3米（侧向避障启动）
-- **脱困距离**: 0.2米（困境判定标准）
+### Obstacle Avoidance Parameter Configuration
+- **Forward Threshold**: 0.1 meters (extreme traversal)
+- **Safety Distance**: 0.05 meters (minimum safety gap)
+- **Turn Threshold**: 0.3 meters (lateral obstacle avoidance activation)
+- **Escape Distance**: 0.2 meters (deadlock detection standard)
 
-## 算法性能优化
+## Algorithm Performance Optimization
 
-### 探索效率
-- **前进优先**: 最大化直线探索效率
-- **智能转向**: 优先选择更开阔的方向
-- **随机元素**: 避免陷入局部循环
-- **记忆机制**: 避免重复探索相同区域
+### Exploration Efficiency
+- **Forward Priority**: Maximizes straight-line exploration efficiency
+- **Intelligent Turning**: Prioritizes more open directions
+- **Random Elements**: Avoids local loop traps
+- **Memory Mechanism**: Avoids repeated exploration of same areas
 
-### 避障能力
-- **实时响应**: 每控制周期更新避障策略
-- **预测性避障**: 基于传感器数据预测碰撞
-- **多方向检测**: 四方向激光雷达全覆盖
-- **动态阈值**: 根据环境复杂度调整参数
+### Obstacle Avoidance Capability
+- **Real-time Response**: Updates obstacle avoidance strategy every control cycle
+- **Predictive Avoidance**: Predicts collisions based on sensor data
+- **Multi-directional Detection**: Full coverage with four-directional LiDAR
+- **Dynamic Thresholds**: Adjusts parameters based on environment complexity
 
-## 控制模式
+## Control Modes
 
-### 自动模式（默认）
-- 系统完全自主探索
-- 智能路径规划和避障
-- 自动困境脱困
-- 无需人工干预
+### Autonomous Mode (Default)
+- Fully autonomous system exploration
+- Intelligent path planning and obstacle avoidance
+- Automatic deadlock escape
+- No human intervention required
 
-### 手动模式（M键切换）
-| 按键 | 功能 | 速度参数 |
+### Manual Mode (M key toggle)
+| Key | Function | Speed Parameter |
 |------|------|----------|
-| **W** | 前进 | 2.0 rad/s |
-| **S** | 后退 | -2.0 rad/s |
-| **A** | 左转 | 2.0 rad/s |
-| **D** | 右转 | -2.0 rad/s |
-| **M** | 切换模式 | - |
-| **Q** | 保存退出 | - |
+| **W** | Forward | 2.0 rad/s |
+| **S** | Backward | -2.0 rad/s |
+| **A** | Turn Left | 2.0 rad/s |
+| **D** | Turn Right | -2.0 rad/s |
+| **M** | Switch Mode | - |
+| **Q** | Save and Exit | - |
 
-## 传感器集成
+## Sensor Integration
 
-### 激光雷达配置
-- **传感器阵列**: 前、左、右、后四方向
-- **检测精度**: 毫米级距离测量
-- **响应时间**: 实时数据更新
-- **有效范围**: 0.1-5.0米探测距离
+### LiDAR Configuration
+- **Sensor Array**: Front, left, right, back four directions
+- **Detection Precision**: Millimeter-level distance measurement
+- **Response Time**: Real-time data updates
+- **Effective Range**: 0.1-5.0 meter detection distance
 
-### 位姿系统
-- **GPS定位**: 全局坐标追踪
-- **罗盘方向**: 实时方向角度
-- **运动编码**: 精确运动控制
-- **数据融合**: 多传感器协同工作
+### Pose System
+- **GPS Positioning**: Global coordinate tracking
+- **Compass Direction**: Real-time orientation angles
+- **Motion Encoding**: Precise motion control
+- **Data Fusion**: Multi-sensor collaborative operation
 
-## 输出兼容性
+## Output Compatibility
 
-### 数据格式统一
-- **文件名**: `simple_map_data.txt`（与手动建图一致）
-- **CSV格式**: X,Y,Value标准格式
-- **坐标系**: 统一的全局坐标系
-- **数值编码**: 标准的0/1/2编码
+### Unified Data Format
+- **Filename**: `simple_map_data.txt` (consistent with manual mapping)
+- **CSV Format**: X,Y,Value standard format
+- **Coordinate System**: Unified global coordinate system
+- **Value Encoding**: Standard 0/1/2 encoding
 
-### 多格式输出
+### Multi-format Output
 ```
 mapping_controller_auto/
-├── simple_map_data.txt      # 标准CSV数据（兼容定位）
-├── auto_map_image.ppm       # 自动建图可视化
-└── auto_map_visualization.txt  # ASCII艺术地图
+├── simple_map_data.txt      # Standard CSV data (localization compatible)
+├── auto_map_image.ppm       # Autonomous mapping visualization
+└── auto_map_visualization.txt  # ASCII art map
 ```
 
-## 性能基准
+## Performance Benchmarks
 
-### 探索能力
-- **覆盖率**: 通常达到95%以上环境覆盖
-- **探索速度**: 平均比手动建图快3-5倍
-- **避障成功率**: 99%以上的障碍物避开率
-- **困境脱困**: 5级机制确保无死锁
+### Exploration Capability
+- **Coverage Rate**: Usually achieves 95%+ environment coverage
+- **Exploration Speed**: Average 3-5x faster than manual mapping
+- **Obstacle Avoidance Success Rate**: 99%+ obstacle avoidance rate
+- **Deadlock Escape**: 5-level mechanism ensures no deadlocks
 
-### 建图质量
-- **分辨率**: 0.05米高精度栅格
-- **一致性**: 与手动建图数据完全兼容
-- **完整性**: 自动探索获得更完整地图
-- **准确性**: 多次扫描提高数据可靠性
+### Mapping Quality
+- **Resolution**: 0.05-meter high-precision grid
+- **Consistency**: Fully compatible with manual mapping data
+- **Completeness**: Autonomous exploration achieves more complete maps
+- **Accuracy**: Multiple scans improve data reliability
 
-## 算法比较分析
+## Algorithm Comparison Analysis
 
-### 与手动建图对比
+### Comparison with Manual Mapping
 
-| 特性 | 手动建图 | 自动建图 | 优势 |
+| Feature | Manual Mapping | Autonomous Mapping | Advantage |
 |------|----------|----------|------|
-| **控制精度** | 高 | 中等 | 手动 |
-| **探索覆盖** | 中等 | 高 | 自动 |
-| **探索速度** | 慢 | 快 | 自动 |
-| **人工成本** | 高 | 低 | 自动 |
-| **一致性** | 中等 | 高 | 自动 |
-| **细节处理** | 优秀 | 良好 | 手动 |
+| **Control Precision** | High | Medium | Manual |
+| **Exploration Coverage** | Medium | High | Autonomous |
+| **Exploration Speed** | Slow | Fast | Autonomous |
+| **Human Cost** | High | Low | Autonomous |
+| **Consistency** | Medium | High | Autonomous |
+| **Detail Handling** | Excellent | Good | Manual |
 
-### 适用场景
-- **自动建图适用**:
-  - 大面积环境快速建图
-  - 重复性建图任务
-  - 危险环境探索
-  - 无人值守建图
+### Applicable Scenarios
+- **Autonomous Mapping Suitable**:
+  - Large-area rapid mapping
+  - Repetitive mapping tasks
+  - Hazardous environment exploration
+  - Unattended mapping
 
-- **手动建图适用**:
-  - 精细区域详细建图
-  - 特殊路径规划
-  - 算法验证和调试
-  - 教学演示用途
+- **Manual Mapping Suitable**:
+  - Detailed fine-area mapping
+  - Special path planning
+  - Algorithm verification and debugging
+  - Teaching and demonstration purposes
 
-## 使用指南
+## Usage Guide
 
-### 1. 快速启动
+### 1. Quick Start
 ```bash
-# 在Webots中设置mapping_controller_auto为控制器
-# 点击播放，系统自动开始探索
-# 观察控制台输出监控探索进度
+# Set mapping_controller_auto as controller in Webots
+# Click play, system automatically starts exploration
+# Observe console output to monitor exploration progress
 ```
 
-### 2. 监控界面
+### 2. Monitoring Interface
 ```
 Auto Exploration Mode: ACTIVE
 Front: 2.34m | Left: 1.56m | Right: 0.87m | Back: 3.21m
@@ -168,7 +168,7 @@ Action: FORWARD | Speed: 2.0 rad/s
 Map size: 1247 points | Exploration time: 145s
 ```
 
-### 3. 脱困监控
+### 3. Escape Monitoring
 ```
 ESCAPE SEQUENCE ACTIVATED - Level 2
 Escape step: 8/15 | Turn direction: LEFT
@@ -176,63 +176,63 @@ Sensors: Front: 0.08m (BLOCKED)
 Action: BACKWARD + LEFT_TURN | Speed: 2.0 rad/s
 ```
 
-## 高级配置
+## Advanced Configuration
 
-### 探索参数调优
+### Exploration Parameter Tuning
 ```python
-# 极限探索模式（当前设置）
-FRONT_THRESHOLD = 0.1      # 极限前进阈值
-SAFETY_DISTANCE = 0.05     # 最小安全距离
-TURN_THRESHOLD = 0.3       # 转向启动阈值
-ESCAPE_THRESHOLD = 0.2     # 脱困判定阈值
+# Extreme exploration mode (current settings)
+FRONT_THRESHOLD = 0.1      # Extreme forward threshold
+SAFETY_DISTANCE = 0.05     # Minimum safety distance
+TURN_THRESHOLD = 0.3       # Turn activation threshold
+ESCAPE_THRESHOLD = 0.2     # Escape detection threshold
 
-# 保守探索模式（如需稳定性）
-FRONT_THRESHOLD = 0.3      # 保守前进阈值
-SAFETY_DISTANCE = 0.15     # 安全距离
-TURN_THRESHOLD = 0.5       # 转向阈值
-ESCAPE_THRESHOLD = 0.4     # 脱困阈值
+# Conservative exploration mode (if stability needed)
+FRONT_THRESHOLD = 0.3      # Conservative forward threshold
+SAFETY_DISTANCE = 0.15     # Safety distance
+TURN_THRESHOLD = 0.5       # Turn threshold
+ESCAPE_THRESHOLD = 0.4     # Escape threshold
 ```
 
-### 脱困策略定制
+### Escape Strategy Customization
 ```python
-# 自定义脱困级别
+# Custom escape levels
 ESCAPE_LEVELS = [
-    (10, 1.5),   # 自定义级别1
-    (20, 2.5),   # 自定义级别2
-    (40, 3.5),   # 自定义级别3
-    (80, 4.5),   # 自定义级别4
-    (160, 5.0)   # 自定义级别5
+    (10, 1.5),   # Custom level 1
+    (20, 2.5),   # Custom level 2
+    (40, 3.5),   # Custom level 3
+    (80, 4.5),   # Custom level 4
+    (160, 5.0)   # Custom level 5
 ]
 ```
 
-## 故障诊断
+## Troubleshooting
 
-### 常见问题
-- **探索卡死**: 检查脱困机制配置
-- **重复探索**: 调整随机转向参数
-- **避障失效**: 验证传感器阈值设置
-- **速度过快**: 降低运动速度参数
+### Common Issues
+- **Exploration stuck**: Check escape mechanism configuration
+- **Repeated exploration**: Adjust random turn parameters
+- **Obstacle avoidance failure**: Verify sensor threshold settings
+- **Speed too fast**: Reduce motion speed parameters
 
-### 调试模式
-启用详细调试输出：
+### Debug Mode
+Enable detailed debug output:
 ```python
-DEBUG_MODE = True  # 详细传感器和算法状态
-VERBOSE_ESCAPE = True  # 脱困过程详细日志
-SHOW_DECISIONS = True  # 决策过程可视化
+DEBUG_MODE = True  # Detailed sensor and algorithm status
+VERBOSE_ESCAPE = True  # Detailed escape process logs
+SHOW_DECISIONS = True  # Decision process visualization
 ```
 
-## 扩展开发
+## Extension Development
 
-### 算法模块化
-- **探索策略**: 可替换的探索算法接口
-- **避障方法**: 可插拔的避障策略
-- **脱困机制**: 可定制的脱困级别
-- **传感器接口**: 支持额外传感器集成
+### Algorithm Modularity
+- **Exploration Strategy**: Replaceable exploration algorithm interface
+- **Obstacle Avoidance Methods**: Pluggable obstacle avoidance strategies
+- **Escape Mechanisms**: Customizable escape levels
+- **Sensor Interface**: Support for additional sensor integration
 
-### 高级功能扩展
-- **SLAM集成**: 可添加实时SLAM算法
-- **路径优化**: 可集成路径规划算法
-- **多机器人**: 支持多机器人协同探索
-- **语义建图**: 可扩展语义理解能力
+### Advanced Feature Extensions
+- **SLAM Integration**: Can add real-time SLAM algorithms
+- **Path Optimization**: Can integrate path planning algorithms
+- **Multi-robot**: Support for multi-robot collaborative exploration
+- **Semantic Mapping**: Can extend semantic understanding capabilities
 
-本自动建图系统展示了现代机器人智能探索技术，实现了高效、可靠的无人建图解决方案。
+This autonomous mapping system demonstrates modern robot intelligent exploration technology, achieving efficient and reliable unattended mapping solutions.

@@ -1,11 +1,11 @@
 """
-测试地图加载功能（独立于Webots）
+Test map loading functionality (independent of Webots)
 """
 
 import math
 
 def test_load_map():
-    """测试从Task 1加载地图数据"""
+    """Test loading map data from Task 1"""
     map_data = {
         'obstacles': [],
         'free_space': [],
@@ -20,7 +20,7 @@ def test_load_map():
             
             data_start = False
             for line in lines:
-                if "步数,时间,X,Y,角度,前方,左侧,右侧,后方,最小距离" in line:
+                if "Step,Time,X,Y,Angle,Front,Left,Right,Back,MinDistance" in line:
                     data_start = True
                     continue
                 
@@ -71,41 +71,41 @@ def test_load_map():
                         except ValueError:
                             continue
         
-        print(" 成功加载Task 1地图数据:")
-        print(f"   - 扫描点: {len(map_data['scan_points'])} 个")
-        print(f"   - 自由空间: {len(map_data['free_space'])} 个")
-        print(f"   - 推断障碍物: {len(map_data['obstacles'])} 个")
+        print(" Successfully loaded Task 1 map data:")
+        print(f"   - Scan points: {len(map_data['scan_points'])} points")
+        print(f"   - Free space: {len(map_data['free_space'])} points")
+        print(f"   - Inferred obstacles: {len(map_data['obstacles'])} points")
         
-        # 显示一些示例数据
+        # Display some sample data
         if map_data['scan_points']:
             first_point = map_data['scan_points'][0]
-            print(f"\n📍 第一个扫描点示例:")
-            print(f"   位置: ({first_point['x']:.3f}, {first_point['y']:.3f})")
-            print(f"   角度: {first_point['angle']:.3f}")
-            print(f"   距离: 前{first_point['distances']['front']:.2f}m, "
-                  f"左{first_point['distances']['left']:.2f}m")
+            print("\n📍 First scan point example:")
+            print(f"   Position: ({first_point['x']:.3f}, {first_point['y']:.3f})")
+            print(f"   Angle: {first_point['angle']:.3f}")
+            print(f"   Distances: front{first_point['distances']['front']:.2f}m, "
+                  f"left{first_point['distances']['left']:.2f}m")
         
         if map_data['obstacles']:
-            print(f"\n🚧 前3个障碍物位置:")
+            print("\n🚧 First 3 obstacle positions:")
             for i, (ox, oy) in enumerate(map_data['obstacles'][:3]):
-                print(f"   障碍物{i+1}: ({ox:.3f}, {oy:.3f})")
+                print(f"   Obstacle{i+1}: ({ox:.3f}, {oy:.3f})")
         
         return True
         
     except FileNotFoundError:
-        print(" 警告: 找不到Task 1的地图数据文件")
-        print(f"   预期路径: {mapping_data_path}")
+        print(" Warning: Cannot find Task 1 map data file")
+        print(f"   Expected path: {mapping_data_path}")
         return False
     
     except Exception as e:
-        print(f" 读取地图数据时出错: {e}")
+        print(f" Error reading map data: {e}")
         return False
 
 if __name__ == "__main__":
-    print("=== Task 1地图数据加载测试 ===")
+    print("=== Task 1 Map Data Loading Test ===")
     success = test_load_map()
     
     if success:
-        print("\n 地图加载测试通过！Task 2可以正确使用Task 1的数据")
+        print("\n Map loading test passed! Task 2 can correctly use Task 1 data")
     else:
-        print("\n 请先完成Task 1建图，或检查文件路径")
+        print("\n Please complete Task 1 mapping first, or check file paths")
